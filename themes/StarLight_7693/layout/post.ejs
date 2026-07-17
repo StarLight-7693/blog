@@ -1,0 +1,50 @@
+<article>
+  <header class="post-header">
+    <h1 class="post-title"><%= page.title %></h1>
+    <div class="post-meta">
+      <span>发布时间: <%= page.date.format(config.date_format + ' ' + config.time_format) %></span><br>
+      <% if (page.updated && page.updated !== page.date) { %>
+        <span>更新时间: <%= page.updated.format(config.date_format + ' ' + config.time_format) %></span>
+      <% } %>
+      <div class="meta-rows">
+      <% if (page.categories && page.categories.length > 0) { %>
+        <div class="meta-row">
+          <span class="meta-label">分类</span>
+          <% var catArray = page.categories.toArray ? page.categories.toArray() : page.categories; %>
+          <%- catArray.map(function(cat) { return '<a class="meta-badge" href="' + url_for(cat.path) + '">' + cat.name + '</a>'; }).join('') %>
+        </div>
+      <% } %>
+      <% if (page.tags && page.tags.length > 0) { %>
+        <div class="meta-row">
+          <span class="meta-label">标签</span>
+          <% var tagArray = page.tags.toArray ? page.tags.toArray() : page.tags; %>
+          <%- tagArray.map(function(tag) { return '<a class="meta-badge" href="' + url_for(tag.path) + '">' + tag.name + '</a>'; }).join('') %>
+        </div>
+      <% } %>
+      </div>
+    </div>
+  </header>
+
+  <div class="post-content">
+    <%- page.content %>
+  </div>
+
+  <div class="comments">
+    <script src="https://giscus.app/client.js"
+            data-repo="StarLight-7693/blog"
+            data-repo-id="R_kgDOTYLjVw"
+            data-category="Announcements"
+            data-category-id="DIC_kwDOTYLjV84DBLRX"
+            data-mapping="pathname"
+            data-strict="1"
+            data-reactions-enabled="1"
+            data-emit-metadata="0"
+            data-input-position="top"
+            data-theme="light_protanopia"
+            data-lang="zh-CN"
+            data-loading="lazy"
+            crossorigin="anonymous"
+            async>
+    </script>
+  </div>
+</article>

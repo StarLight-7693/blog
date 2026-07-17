@@ -1,0 +1,58 @@
+<h1>归档</h1>
+
+<% if (page.posts && page.posts.length > 0) { %>
+  <% var curYear = ''; var curMonth = ''; %>
+  <% var postsArray = page.posts.toArray ? page.posts.toArray() : page.posts; %>
+  <% postsArray.forEach(function(post, index) { %>
+    <% if (post.date.year() !== curYear) { %>
+      <% if (curYear !== '') { %>
+        <% if (curMonth !== '') { %></ul></div><% } %>
+        </div>
+      <% } %>
+      <% curYear = post.date.year(); curMonth = ''; %>
+      <div class="archive-year">
+        <h2><%= curYear %></h2>
+    <% } %>
+    <% if (post.date.month() + 1 !== curMonth) { %>
+      <% if (curMonth !== '') { %></ul></div><% } %>
+      <% curMonth = post.date.month() + 1; %>
+      <div class="archive-month">
+        <h3><%= curYear %>年<%= curMonth %>月</h3>
+        <ul>
+    <% } %>
+          <li class="archive-card">
+            <a href="<%= url_for(post.path) %>"><%= post.title %></a>
+            <span class="archive-date"><%= post.date.format('MM-DD') %></span>
+          </li>
+    <% if (index === postsArray.length - 1) { %>
+        </ul></div>
+        <% if (curYear !== '') { %></div><% } %>
+    <% } %>
+  <% }) %>
+<% } else { %>
+  <p>暂无文章</p>
+<% } %>
+
+<% if (page.total > 1) { %>
+  <nav class="pagination">
+    <% if (page.prev) { %>
+      <a href="<%= url_for(page.current === 2 ? '/archives/' : '/archives/page/' + (page.current - 1) + '/') %>">← 上一页</a>
+    <% } else { %>
+      <span class="disabled">← 上一页</span>
+    <% } %>
+    
+    <% for (var i = 1; i <= page.total; i++) { %>
+      <% if (i === page.current) { %>
+        <span class="current"><%= i %></span>
+      <% } else { %>
+        <a href="<%= url_for(i === 1 ? '/archives/' : '/archives/page/' + i + '/') %>"><%= i %></a>
+      <% } %>
+    <% } %>
+    
+    <% if (page.next) { %>
+      <a href="<%= url_for('/archives/page/' + (page.current + 1) + '/') %>">下一页 →</a>
+    <% } else { %>
+      <span class="disabled">下一页 →</span>
+    <% } %>
+  </nav>
+<% } %>

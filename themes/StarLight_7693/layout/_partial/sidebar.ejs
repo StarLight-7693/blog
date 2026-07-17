@@ -1,0 +1,31 @@
+<aside class="sidebar">
+  <h3>导航</h3>
+  <ul>
+    <li><a href="<%= url_for('/') %>" class="<%= page.path === 'index.html' ? 'active' : '' %>">博客首页</a></li>
+    <li><a href="<%= url_for('/archives/') %>" class="<%= page.path.startsWith('archives/') ? 'active' : '' %>">归档</a></li>
+    <li><a href="<%= url_for('/about/') %>" class="<%= page.path === 'about/index.html' ? 'active' : '' %>">关于</a></li>
+  </ul>
+
+  <div class="widget">
+    <h3 style="margin-top: 1.5rem;">分类</h3>
+    <ul>
+      <% site.categories.forEach(function(category) { %>
+        <li><a href="<%= url_for(category.path) %>"><%= category.name %> (<%= category.posts.length %>)</a></li>
+      <% }) %>
+    </ul>
+  </div>
+
+  <div class="widget">
+    <h3 style="margin-top: 1.5rem;">标签</h3>
+    <ul>
+      <% site.tags.forEach(function(tag) { %>
+        <li><a href="<%= url_for(tag.path) %>"><%= tag.name %></a></li>
+      <% }) %>
+    </ul>
+  </div>
+
+  <div class="sidebar-meta">
+    <span>2022-2026 TP-RLX-LIGHT</span>
+    <span>本博客基于Hexo构建</span>
+  </div>
+</aside>

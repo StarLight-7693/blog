@@ -1,0 +1,24 @@
+<nav class="navbar">
+  <div class="navbar-brand">
+    <a href="<%= url_for('/') %>" class="navbar-brand" style="text-decoration: none; color: inherit;">
+      TP-RLX-LIGHT的小站
+    </a>
+  </div>
+  <div class="nav-links">
+    <% if (theme.menu) { %>
+      <% Object.keys(theme.menu).forEach(function(key) { %>
+        <a href="<%- url_for(theme.menu[key]) %>" class="nav-links">
+          <%= key %>
+        </a>
+      <% }) %>
+    <% } %>
+
+    <% if (theme.sociallinks) { %>
+      <% Object.keys(theme.sociallinks).forEach(function(key) { %>
+        <a href="<%- url_for(theme.sociallinks[key]) %>" target="_blank" class="nav-links">
+          <%= key %>
+        </a>
+      <% }) %>
+    <% } %>
+  </div>
+</nav>

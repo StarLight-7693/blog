@@ -1,0 +1,54 @@
+<h1>标签</h1>
+
+<% if (page.tag) { %>
+  <h2>"<%= page.tag %>" 标签的文章</h2>
+<% } else { %>
+  <div class="tag-cloud">
+    <% site.tags.forEach(function(tag) { %>
+      <a href="<%= url_for(tag.path) %>"><%= tag.name %> (<%= tag.posts.length %>)</a>
+    <% }) %>
+  </div>
+<% } %>
+
+<% if (page.posts && page.posts.length > 0) { %>
+  <% page.posts.forEach(function(post) { %>
+    <article class="post-card">
+      <a href="<%= url_for(post.path) %>" class="post-title"><%= post.title %></a>
+      <div class="post-meta">
+        <span><%= post.date.format(config.date_format) %></span>
+        <% if (post.categories && post.categories.length > 0) { %>
+          <span class="meta-label">分类</span>
+          <%- post.categories.map(function(cat) { return '<a class="meta-badge" href="' + url_for(cat.path) + '">' + cat.name + '</a>'; }).join('') %>
+        <% } %>
+      </div>
+      <p class="post-excerpt"><%= post.excerpt || post.content.replace(/<[^>]*>/g, '').substring(0, 200) + '...' %></p>
+      <a href="<%= url_for(post.path) %>" class="read-more">阅读更多 →</a>
+    </article>
+  <% }) %>
+
+  <% if (page.total > 1) { %>
+    <nav class="pagination">
+      <% if (page.prev) { %>
+        <a href="<%= url_for(page.current === 2 ? '/tags/' + page.tag.name + '/' : '/tags/' + page.tag.name + '/page/' + (page.current - 1) + '/') %>">← 上一页</a>
+      <% } else { %>
+        <span class="disabled">← 上一页</span>
+      <% } %>
+      
+      <% for (var i = 1; i <= page.total; i++) { %>
+        <% if (i === page.current) { %>
+          <span class="current"><%= i %></span>
+        <% } else { %>
+          <a href="<%= url_for('/tags/' + page.tag.name + '/page/' + i + '/') %>"><%= i %></a>
+        <% } %>
+      <% } %>
+      
+      <% if (page.next) { %>
+        <a href="<%= url_for('/tags/' + page.tag.name + '/page/' + (page.current + 1) + '/') %>">下一页 →</a>
+      <% } else { %>
+        <span class="disabled">下一页 →</span>
+      <% } %>
+    </nav>
+  <% } %>
+<% } else if (page.tag) { %>
+  <p>该标签下暂无文章</p>
+<% } %>

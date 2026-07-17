@@ -1,0 +1,14 @@
+menu:
+  首页: https://starlight-7693.github.io
+  博客: /
+
+sociallinks:
+  GitHub: https://github.com/StarLight-7693
+  B站: https://space.bilibili.com/3707028635650857
+
+widgets:
+  - recent_posts
+  - categories
+  - tags
+
+excerpt_link: Read More

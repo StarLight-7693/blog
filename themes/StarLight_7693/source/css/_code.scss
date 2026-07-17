@@ -1,0 +1,180 @@
+@use 'variables' as *;
+
+%code-font {
+  font-family: $font-mono;
+  font-size: 0.9rem;
+}
+
+%code-block-base {
+  @include glass-card($glass-bg-heavy, $radius-md, 8px);
+  color: $color-text-dark;
+}
+
+pre,
+code {
+  @extend %code-font;
+}
+
+pre.code-block {
+  @extend %code-block-base;
+  padding: 1.2rem 1.6rem;
+  margin: 1.5rem 0;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+
+  code {
+    color: inherit;
+    background: transparent;
+    padding: 0;
+    border: none;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+}
+
+code.code-block {
+  @extend %code-block-base;
+  padding: 0.2rem 0.6rem;
+  font-size: 0.85em;
+  border-radius: $radius-sm;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.content {
+  figure.highlight {
+    @extend %code-block-base;
+    margin: 1.5rem 0;
+    padding: 0;
+    overflow: hidden;
+    border-radius: $radius-md;
+    border: none;
+    box-shadow: $shadow-md, 0 0 0 1px rgba(255, 255, 255, 0.15) inset;
+    backdrop-filter: blur(16px) saturate(180%);
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      border-spacing: 0;
+      background: transparent;
+      border: none;
+    }
+
+    tbody {
+      background: transparent;
+    }
+
+    tr {
+      background: transparent;
+    }
+
+    .gutter {
+      width: 2.5rem;
+      padding: 1rem 0.5rem;
+      color: $color-text-muted;
+      text-align: right;
+      user-select: none;
+      vertical-align: top;
+      background: transparent !important;
+      border: none;
+
+      pre {
+        margin: 0;
+        padding: 0;
+        background: transparent;
+        border: none;
+        color: inherit;
+        line-height: 1.6;
+        font-size: 0.9rem;
+      }
+
+      .line {
+        display: block;
+        height: 1.6em;
+      }
+    }
+
+    .code {
+      padding: 1rem 1.2rem;
+      vertical-align: top;
+      background: transparent !important;
+      border: none;
+
+      pre {
+        margin: 0;
+        padding: 0;
+        background: transparent;
+        border: none;
+        color: inherit;
+        line-height: 1.6;
+        font-size: 0.9rem;
+        overflow-x: auto;
+      }
+
+      .line {
+        display: block;
+        min-height: 1.6em;
+      }
+    }
+
+    td {
+      border: none;
+      background: transparent;
+
+      // 表格内的代码框去除圆角、背景与阴影，适应表格布局
+      pre,
+      code {
+        margin: 0;
+        padding: 0;
+        border: none;
+        border-radius: 0;
+        background: transparent;
+        box-shadow: none;
+        backdrop-filter: none;
+      }
+    }
+  }
+
+  // 表格单元格内的代码块重置外观，融入表格布局
+  td {
+    figure.highlight,
+    pre.code-block,
+    code.code-block {
+      margin: 0;
+      border: none;
+      border-radius: 0;
+      background: transparent;
+      box-shadow: none;
+      backdrop-filter: none;
+    }
+  }
+
+  pre {
+    @extend %code-block-base;
+    padding: 1.2rem 1.6rem;
+    margin: 1.5rem 0;
+    overflow-x: auto;
+    white-space: pre-wrap;
+    word-break: break-word;
+    line-height: 1.6;
+
+    code {
+      color: inherit;
+      background: transparent;
+      padding: 0;
+      border: none;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+  }
+
+  code:not(pre code):not(figure code) {
+    @extend %code-block-base;
+    padding: 0.2rem 0.6rem;
+    border-radius: $radius-sm;
+    font-size: 0.85em;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+}
