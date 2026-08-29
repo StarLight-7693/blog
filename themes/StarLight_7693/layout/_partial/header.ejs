@@ -7,7 +7,7 @@
   <div class="nav-links">
     <% if (theme.menu) { %>
       <% Object.keys(theme.menu).forEach(function(key) { %>
-        <a href="<%- url_for(theme.menu[key]) %>" class="nav-links">
+        <a href="<%- url_for(theme.menu[key]) %>">
           <%= key %>
         </a>
       <% }) %>
@@ -15,7 +15,7 @@
 
     <% if (theme.sociallinks) { %>
       <% Object.keys(theme.sociallinks).forEach(function(key) { %>
-        <a href="<%- url_for(theme.sociallinks[key]) %>" target="_blank" class="nav-links">
+        <a href="<%- url_for(theme.sociallinks[key]) %>" target="_blank">
           <%= key %>
         </a>
       <% }) %>
